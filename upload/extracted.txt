@@ -1,0 +1,469 @@
+================================================================================
+FILE: AlNasr_Animation_Storyboard.docx
+================================================================================
+AL-NASR ENGLISH ACADEMY
+Motion Design & Animation Storyboard
+A section-by-section visual description of every GSAP animation, scroll effect, and interaction — how it looks, when it fires, and why
+Companion to: AlNasr_Website_Build_Plan.docx
+Document date: July 14, 2026
+0. What This Document Is
+This is a pure motion-design document — it describes, in words and simple wireframes, exactly how each section of the Al-Nasr English Academy website should look and move, before a single line of code is written. No website file is attached here; use this alongside the earlier content brief (AlNasr_Website_Build_Plan.docx) as the full spec you hand to a developer or to Claude Code.
+It is organized in three layers:
+Research — what award-winning, GSAP-built sites actually do (Section 2), so every choice below is grounded in something proven, not invented.
+System — the visual identity and the motion rules that apply everywhere on the site (Sections 3–4).
+Storyboard — a shot-by-shot walkthrough of every section: what's on screen at rest, what happens the moment it loads or enters view, and what happens on hover/interaction (Section 5).
+1. Research: What Award-Winning GSAP Sites Actually Do
+Looked at Awwwards "Site of the Day" archives, the Awwwards Culture & Education and GSAP showcase collections, madewithgsap.com (built by two developers with 27 combined Awwwards SOTD wins), and current education/language-school design roundups. The recurring, provable techniques — not generic "make it animated" — are:
+1.1 Motion techniques seen across winning sites
+Split-text reveals — headline characters/words animate in individually (staggered fade + slide-up) rather than the whole line fading at once. Used on nearly every SOTD hero.
+ScrollTrigger pinning — a section locks in place while its internal content plays out (image sequences, horizontal galleries, step-by-step reveals) as the user keeps scrolling.
+Horizontal-scroll-inside-vertical-scroll — a gallery or list scrolls left-to-right while the page itself still scrolls down normally; the section is "pinned" just long enough for the horizontal content to pass by.
+Clip-path / mask reveals — images unveil through a shape (rectangle wipe, circle expand) instead of a plain fade, giving a more "designed" feel.
+Infinite marquees — a horizontally auto-scrolling strip of short tags/logos/keywords, used for trust signals or category chips.
+Magnetic buttons & elastic hovers — a button or card subtly follows the cursor and springs back with an elastic ease on mouseout; found repeatedly in the "Made with GSAP" effect library.
+Custom cursor — replaces the system cursor with a small dot/ring that scales up over clickable elements, reinforcing interactivity on image-heavy sections.
+Animated counters — statistics count up from zero once scrolled into view, always paired with a short label under each number.
+Smooth/inertia scrolling — the whole page scrolls with a slight momentum/lag (via Lenis or GSAP ScrollSmoother) instead of the browser's default instant scroll, which is what makes every high-end site "feel" different immediately.
+1.2 What education/language-school sites specifically do well
+Hero video or looping classroom footage instead of a static banner — several top school redesigns lead with real video of real students, not stock photography.
+Horizontal social-media/community strips on the homepage (seen on university redesigns) — a natural fit for the academy's existing TikTok/Facebook clips.
+Color or section changes at each scroll "chapter" so the page reads like distinct rooms, not one long sheet.
+Hover-reveal interactive elements on otherwise plain text (e.g., letters shifting color on hover) used sparingly, as a signature touch rather than throughout.
+Sources referenced: awwwards.com/websites/gsap, awwwards.com/websites/culture-education, awwwards.com/sites/made-with-gsap, madewithgsap.com, and school-website redesign roundups from Colorlib and Finalsite (2026).
+2. Visual Concept & Design Tokens
+2.1 The idea
+"Al-Nasr" means "The Victory." The academy's real purpose — spoken English, IELTS, PTE, interview and presentation coaching — is fundamentally about a student's personal journey from a classroom in Chakdara to a passed exam, a cleared interview, a visa, a job. The whole site's signature motif is built around that journey:
+A recurring stamp / seal mark — evoking a passport visa stamp or exam pass-seal — that visually "stamps" onto the page at key moments (page load, section transitions, testimonial cards). It reads as achievement and officialdom without being a cliché medal icon.
+A thin dotted "flight path" line that threads behind sections as the user scrolls, connecting Chakdara to the idea of a wider world — implemented as a simple SVG stroke animated with GSAP's DrawSVG-style technique (stroke-dashoffset).
+This gives the designer/developer one deliberate, ownable idea instead of generic confetti/particle effects — the note in Section 4 of the earlier brief about avoiding "flashy for its own sake" motion still applies; the stamp motif appears at a handful of meaningful moments, not on every element.
+2.2 Color palette
+Ink Navy — #12283D — primary background for dark sections, headline text on light sections
+Victory Gold — #D4A017 — the stamp motif, primary CTA buttons, accent underlines, counters
+Flag Green — #145A32 — secondary accent tying to Pakistan's own palette; used for the Career Build-Up pillar tag and success-state accents
+Paper Cream — #FBF7EE — light-section background, warm rather than clinical white
+Slate Gray — #5B5F66 — body copy on light backgrounds, captions
+Near-white — #F6F3EC — card backgrounds on dark sections
+2.3 Typography
+Display face: a warm serif with real character for headlines (e.g., Fraunces) — set large, tight leading, used sparingly per screen so it keeps its weight
+Body face: a rounded-but-professional sans (e.g., Manrope) for paragraphs, nav, buttons — legible at small sizes for Urdu/English bilingual copy later if needed
+Utility/mono face: a monospace (e.g., Space Mono) reserved only for numbers — IELTS band scores, stat counters, phone numbers — so data reads as "data" the instant you see it
+2.4 Signature element recap
+One sentence to hold onto for every design decision: this site should feel like a well-kept official document that happens to move — a stamped, sealed, verified feeling — not a flashy tech-startup landing page.
+3. Global Motion System — Rules That Apply Everywhere
+3.1 Scrolling
+The entire page uses smooth inertia scrolling (Lenis, synced to GSAP ScrollTrigger). Mouse-wheel or touch input doesn't move the page 1:1 — it moves with a light, weighted lag, so the page always feels like it has physical mass. Standard scrollbar drag still works normally.
+3.2 Entrance pattern (used for most sections)
+At rest, before entering the viewport: content sits 40–60px lower than its final position and at 0 opacity.
+As the section's top edge crosses roughly 80% up the viewport, ScrollTrigger fires.
+Content animates to its resting position and full opacity over ~0.8–1s, eased with a soft "power3.out" curve — fast start, gentle settle, no bounce.
+Where a section has multiple children (three cards, four stat numbers, a list of steps), each child is staggered roughly 0.08–0.12s after the previous one, left-to-right or top-to-bottom, so the eye reads them in order rather than all popping at once.
+3.3 Hover pattern
+Cards: lift 6–10px, soft shadow grows, 1.5–2° tilt toward the cursor position (a restrained version of the "elastic hover" pattern), reverses on mouse-leave.
+Primary buttons: a magnetic pull — the button visually shifts a few pixels toward the cursor within a small radius, springs back with a slight overshoot on mouse-leave.
+Text links inside body copy: an underline draws in left-to-right rather than simply appearing.
+3.4 The stamp motif in motion
+The seal/stamp graphic animates in with a quick scale-down-then-settle (starts ~140% size, rotates a few degrees, lands at 100% with a light thud-like ease) — mimicking the physical motion of a rubber stamp hitting paper. Used at: page-load logo moment, the moment a testimonial card fully reveals, and the final CTA in the footer. Never more than once per screen.
+3.5 Accessibility & performance
+Every animation respects prefers-reduced-motion — reduced-motion visitors get an instant, static layout with no scroll-linked movement, no autoplay marquee, and a normal (non-inertia) scrollbar.
+Nothing blocks reading — text is never mid-animation for more than ~1 second, and no section requires the user to wait for an animation to finish before scrolling past it.
+Autoplaying elements (marquee, testimonial carousel) pause on hover/focus and whenever the tab is not in view.
+4. Section-by-Section Animation Storyboard
+4.1 Preloader (first 1–2 seconds, first visit only)
+At rest / on load:
+Screen is Ink Navy, fully blank except a centered outline of the stamp/seal mark and, beneath it, small caps text: "AL-NASR ENGLISH ACADEMY."
+Animation:
+The seal draws itself on like a rubber stamp coming down — quick scale-in with the stamp motion described in 3.4.
+The moment it "lands," the whole preloader panel wipes upward off-screen (like a page turning), revealing the hero underneath already mid-entrance.
+Total duration: under 1.6s. Skipped entirely on repeat visits within the same session and always skipped for reduced-motion users.
+4.2 Sticky Navigation
+At rest (top of page):
+Transparent background, logo mark + wordmark in cream, nav links in cream, WhatsApp CTA button in Victory Gold — sits on top of the hero image with no visual separation.
+On scroll (after ~80px):
+Background fades in to a translucent Ink Navy with a soft blur behind it (frosted-glass feel), height shrinks slightly (logo scales down ~15%).
+This transition is a simple opacity + height tween, not scroll-linked — it snaps to "scrolled" state once past the threshold and back to "top" state when scrolled back up.
+Active section indicator:
+A thin gold underline slides (doesn't fade) between nav items as ScrollTrigger detects which section is currently in view — the underline is one persistent element that animates its x-position and width, not a separate underline per item.
+4.3 Hero
+At rest (before animation completes):
+Full-viewport background video/photo of the real classroom (dark gradient overlay so text stays legible), small "EST. · Chakdara, KPK" seal badge, two-line serif headline, one line of body copy listing the three pillars, two CTA buttons.
+On page load (runs once, right after the preloader):
+Background image/video fades and scales in from 108% to 100% over ~1.4s (a slow, subtle zoom-out settle — never a jarring snap).
+The seal badge stamps in first (per the 3.4 motion).
+Headline text splits by word and animates up + fades in, staggered ~0.06s per word, so "Practice English." lands fully before "Build Your Career." begins — this is the split-text technique from Section 1.1.
+Subheadline and both CTA buttons fade+slide up last, arriving about 1 second after the preloader disappears.
+On scroll (subtle, ongoing):
+Background image drifts slightly slower than the foreground text (a light parallax — background moves at ~60% of scroll speed) until the hero scrolls out of view.
+A small "scroll" indicator (chevron or short vertical line) at the bottom center gently bobs up and down on a 1.5s loop, fading out once the user actually starts scrolling.
+Hover:
+Both CTA buttons use the magnetic-button behavior from 3.3; the gold "Enroll on WhatsApp" button also has a slow, subtle pulse (scale 100%→102%→100% on a 2.5s loop) so it stays noticeable without being distracting.
+4.4 Trust / Course Ticker Marquee
+At rest / always-on:
+A single-line strip in a contrasting band (Flag Green background, cream text) directly beneath the hero, listing course/category tags separated by a small diamond or seal-dot glyph.
+Animation:
+The strip auto-scrolls horizontally at a slow constant speed using a seamless GSAP loop (the tag list is duplicated back-to-back so the loop point is invisible).
+Pauses immediately on hover or keyboard focus; pauses site-wide when the browser tab is inactive.
+No scroll-trigger dependency — this one runs continuously, independent of page scroll position.
+4.5 About / Founder Story
+At rest:
+Two-column layout — left: a real photo of Nasrullah or the classroom, masked into a soft asymmetric rounded rectangle; right: a short first-person founder quote in the display serif, followed by 2–3 short paragraphs of the academy's real story (practice-English roots, Chakdara location, growth to IELTS/PTE).
+On scroll into view:
+The photo reveals through a clip-path wipe — a vertical "curtain" of Ink Navy slides off the image left-to-right, uncovering it, rather than a plain fade (the clip-path/mask technique from 1.1).
+The founder quote text splits by line and fades/slides up one line at a time, slightly slower than the hero (this is a reading moment, not a hype moment — timed at ~1s per line with a pause between).
+A thin gold quotation mark graphic beside the quote draws itself in (stroke animation) just before the text starts.
+4.6 Programs — Three Pillars
+At rest:
+Section heading "Our Programs" left-aligned with a thin gold rule; three evenly-sized cards below, each with an icon, program name, 1-line description, and an "Explore" text link with an arrow.
+On scroll into view:
+Heading fades/slides up first.
+The three cards stagger in left-to-right, each rising from 40px below with a fade, ~0.1s apart (the standard entrance pattern from 3.2).
+Hover (desktop):
+Card lifts and tilts per 3.3; the card's icon area very slightly changes tint toward that pillar's accent (English → Gold, Digital Marketing → Slate/Navy since it's new, Career Build-Up → Flag Green) so color itself starts teaching the pillar identity.
+The "Explore" arrow nudges right 4px and back on hover, a small confirming detail rather than a big effect.
+4.7 Career Build-Up Spotlight (full-width band)
+At rest:
+A full-width Flag Green band breaking up the page's rhythm (per the "section changes color at each chapter" pattern from 1.2), featuring the academy's real, existing 2-Week Interview & Presentation Course as the proof this pillar isn't invented — with a short line about how it expands into full CV/interview/LinkedIn coaching.
+On scroll into view:
+Background color band itself "opens" — implemented as a horizontal reveal where the green fills in from the center outward over ~0.6s, like a spotlight sweeping open, before the text content fades in on top.
+If a real clip of a student presentation is available, it plays muted/looped in a rounded frame beside the text, revealed through the same clip-path wipe used in 4.5 for consistency.
+4.8 "From the Classroom" — Horizontal Scroll Gallery
+At rest (just before the pin activates):
+A normal-looking section heading, with a horizontal row of photo/video cards (presentation day, group class, female batch session, online class screenshot) starting just off the right edge of the screen.
+On scroll (the pinned horizontal-scroll technique from 1.1):
+Once the section reaches the top of the viewport, it locks ("pins") in place — the page stops scrolling vertically in the usual sense.
+Continued scroll input instead drags the row of cards horizontally from right to left.
+Once the last card has passed, the section unpins and normal vertical scrolling resumes into the next section.
+Each card has a very slight scale-up as it passes through the center of the viewport (100%→104%→100%) so the "current" card feels focused, like a filmstrip.
+This is the single most technically involved effect on the site — budget the most development/testing time here, and always confirm it degrades to a normal horizontally-swipeable strip on mobile rather than trying to pin on small screens.
+4.9 Stats Counter Band
+At rest:
+A row of 3–4 large numbers (e.g., years active, students coached, batches run, IELTS/PTE focus) each with a short label underneath, set in the mono utility face so they read instantly as data.
+On scroll into view:
+Each number counts up from 0 to its real value over ~1.2s, eased so it starts fast and slows into the final figure (no overshoot, no bounce — these are facts, not confetti).
+A thin gold rule beneath each number draws itself left-to-right in sync with the count finishing.
+Do not publish invented numbers — wire this to whatever real figures the academy confirms (see Section 5 of the content brief); if a number isn't confirmed yet, omit that stat rather than estimate it.
+4.10 Testimonials Carousel
+At rest:
+Three cards visible at once — center card full-size and full-opacity (active), side cards slightly smaller, dimmed, and partly cropped at the screen edge, hinting there's more to see.
+Autoplay behavior:
+Every ~5s, the whole row shifts one card-width to the left with a soft ease; the incoming card scales up and brightens as it becomes the new center card while the outgoing one scales down and dims — a crossfade-plus-slide, not a hard cut.
+The stamp/seal motif appears as a small "verified" mark in the corner of the active card only, stamping in the moment that card finishes becoming active — this is the sanctioned second use of the stamp motion from 3.4.
+Interaction:
+Autoplay pauses on hover/focus and while a video testimonial is playing.
+Small dot indicators below let the user jump directly to a card; arrow buttons on either side of the row advance manually.
+4.11 Team
+At rest:
+A simple grid of cards — founder first, then instructors once confirmed — each a photo, name, and role/subject in the mono utility face.
+On scroll into view:
+Cards fade/rise in with the standard stagger pattern (3.2); photos are grayscale at rest and shift to full color on hover, a small but satisfying reveal that rewards curiosity without needing extra copy.
+4.12 Admissions Timeline
+At rest:
+A simple 4-step horizontal (desktop) / vertical (mobile) timeline: 1. Message us on WhatsApp → 2. Pick your program & batch → 3. Attend a trial class → 4. Enroll. Each step is a number, short label, and one-line description connected by a thin dotted line (echoing the "flight path" motif from 2.1).
+On scroll into view:
+The dotted connecting line draws itself left-to-right (stroke-dashoffset technique) as the steps reveal in sequence, so the line visually "arrives" at each step just as its card fades in — reinforcing that this is a journey, matching the whole site's concept.
+4.13 Contact / Footer CTA
+At rest:
+Full-width Ink Navy band, centered final call-to-action, then a standard footer row with phone numbers, address/map, and icons linking to every verified social account.
+On scroll into view:
+The seal stamps in a final time (third and last sanctioned use of that motion) directly above the "Ready to begin?" headline.
+The WhatsApp button uses the same magnetic + slow-pulse behavior as the hero CTA, so the site's first and last interactive moments visually rhyme.
+Social icons fade in with a small stagger; hovering any one of them fills its outline with that platform's brand color as a small, expected micro-interaction.
+5. Reference Map — Effect → Plugin → Inspiration
+6. Motion Timing & Easing Cheat Sheet
+These are starting values for development — tune by eye once real content and real images are in place; numbers rarely survive first contact with real assets unchanged.
+7. Accessibility & Performance Notes
+Wrap every scroll-linked and autoplaying animation in a check for prefers-reduced-motion; reduced-motion visitors get the final resting state immediately, no motion, normal scrollbar.
+The pinned horizontal gallery (4.8) must have a non-pinned, simply swipeable fallback on small screens/touch devices — do not force horizontal pin behavior below ~900px width.
+Keep the custom cursor (if used) desktop-only and never remove default focus outlines for keyboard users.
+Compress and lazy-load all photos/video; only the hero background loads immediately, everything else loads as it approaches the viewport.
+Target 60fps: prefer animating transform/opacity over properties that trigger layout (width, top, left) everywhere in this storyboard.
+8. Next Steps
+Fill the content gaps listed in Section 5 of AlNasr_Website_Build_Plan.docx (real photos/video, confirmed numbers, team names) — several storyboard beats above (4.9 stats, 4.11 team, 4.8 gallery) need real assets to be meaningful.
+Once assets are ready, hand both documents together to a developer or to Claude Code with a request to implement Section 4's storyboard exactly, section by section, checking off the reference map in Section 5 as each effect is built.
+Build and test the pinned horizontal gallery (4.8) early and in isolation — it's the highest-risk effect to get feeling right and the easiest to get wrong on mobile.
+
+--- TABLE 1 ---
+┌──────────────────────────────────────────────────┐
+│  [logo]      Home Programs Team Stories Contact   │
+│                                        [WhatsApp] │
+│                                                    │
+│        (seal)  EST. · CHAKDARA, KPK               │
+│                                                    │
+│   Practice English.                               │
+│   Build Your Career.                              │
+│                                                    │
+│   Spoken English · IELTS · PTE · Digital           │
+│   Marketing · Career Build-Up — Chakdara, Malakand │
+│                                                    │
+│   [ Enroll on WhatsApp ]   [ Explore Programs ]    │
+│                                                    │
+│  (full-bleed real classroom video/photo behind,     │
+│   dark gradient overlay bottom-to-top)              │
+│                                          ↓ scroll   │
+└──────────────────────────────────────────────────┘
+
+--- TABLE 2 ---
+┌──────────────────────────────────────────────────┐
+│ SPOKEN ENGLISH ✦ IELTS ✦ PTE ✦ DIGITAL MARKETING ✦ │
+│ CAREER BUILD-UP ✦ FEMALE BATCHES ✦ ONLINE CLASSES ✦│
+│  (scrolling continuously right→left, looping)      │
+└──────────────────────────────────────────────────┘
+
+--- TABLE 3 ---
+┌──────────────────────────────────────────────────┐
+│                 OUR PROGRAMS                       │
+│                                                    │
+│  ┌───────────┐   ┌───────────┐   ┌───────────┐    │
+│  │  ENGLISH   │   │  DIGITAL   │   │  CAREER    │    │
+│  │  LANGUAGE  │   │ MARKETING  │   │ BUILD-UP   │    │
+│  │  Spoken ·  │   │  (new)     │   │  Interview │    │
+│  │  IELTS·PTE │   │            │   │  · CV · Pres│    │
+│  │  [Explore] │   │  [Explore] │   │  [Explore] │    │
+│  └───────────┘   └───────────┘   └───────────┘    │
+└──────────────────────────────────────────────────┘
+
+--- TABLE 4 ---
+(section PINS in place while user keeps scrolling)
+┌──────────────────────────────────────────────────┐
+│ FROM THE CLASSROOM                                  │
+│                                                    │
+│ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐ ┌────┐         │
+│ │img │ │img │ │img │ │img │ │img │ │img │  → move │
+│ │clip│ │clip│ │clip│ │clip│ │clip│ │clip│    left  │
+│ └────┘ └────┘ └────┘ └────┘ └────┘ └────┘         │
+│   (vertical page-scroll is being converted          │
+│    into horizontal image-strip movement)            │
+└──────────────────────────────────────────────────┘
+
+--- TABLE 5 ---
+┌──────────────────────────────────────────────────┐
+│           WHAT OUR STUDENTS SAY                     │
+│                                                    │
+│     ┌─────────┐  ┌═════════┐  ┌─────────┐         │
+│     │ (dimmed) │  │ (ACTIVE) │  │ (dimmed) │  ● ● ○  │
+│     └─────────┘  └═════════┘  └─────────┘         │
+└──────────────────────────────────────────────────┘
+
+--- TABLE 6 ---
+┌──────────────────────────────────────────────────┐
+│         (seal)  READY TO BEGIN?                    │
+│      Message us on WhatsApp — admissions open       │
+│            [ Chat on WhatsApp ]                    │
+│                                                    │
+│  Phone   Address/Map   FB · IG · TikTok · YouTube   │
+└──────────────────────────────────────────────────┘
+
+--- TABLE 7 ---
+Section | Effect | GSAP tool | Grounded in
+Whole page | Inertia smooth scroll | Lenis + ScrollTrigger.scrollerProxy, or ScrollSmoother | Standard on nearly every Awwwards SOTD site
+Hero | Split-text word reveal | SplitText + gsap.timeline stagger | Seen across current Awwwards hero sections
+Hero | Background parallax | ScrollTrigger scrub | 99designs/Colorlib education-site hero patterns
+Marquee | Infinite loop ticker | gsap.to() with modifiers / xPercent loop | "Made with GSAP" marquee effect library
+About | Clip-path image reveal | gsap.to clip-path or mask | "Made with GSAP" layout/reveal effects
+Programs | Card stagger + tilt hover | ScrollTrigger batch + gsap quickTo | Elastic hover pattern, madewithgsap.com
+Classroom gallery | Pinned horizontal scroll | ScrollTrigger pin + horizontal tween | Core Awwwards "pin & scrub" technique; Woods Academy horizontal-scroll homepage
+Stats | Count-up numbers | gsap.to() tweening a numeric object + onUpdate | Standard stat-reveal pattern on agency/education sites
+Testimonials | Crossfade slide carousel | gsap.timeline + Draggable (optional) | Common Awwwards carousel treatment
+Admissions | Draw-on connecting line | stroke-dashoffset tween (DrawSVG-style) | "Made with GSAP" line-draw effects
+Nav | Scroll-aware shrink + active underline | ScrollTrigger.toggleClass + quickTo | Universal sticky-nav pattern on modern sites
+
+--- TABLE 8 ---
+Motion | Duration | Easing | Stagger
+Section entrance (fade+rise) | 0.8–1.0s | power3.out | 0.08–0.12s per child
+Hero headline split-text | 0.6s per word | power2.out | 0.06s per word
+Card hover lift/tilt | 0.3s in / 0.4s out | power2.out / power3.out | —
+Magnetic button pull | 0.3s | power2.out | —
+Stamp/seal motion | 0.5–0.7s | back.out(1.4) — the only place overshoot is allowed | —
+Stat counter count-up | 1.0–1.4s | power1.out | —
+Marquee loop | continuous, ~40–60s per full loop | linear | —
+Testimonial slide transition | 0.7s | power3.inOut | —
+Draw-on line (SVG stroke) | 0.9–1.2s | power1.inOut | synced to step reveals
+
+================================================================================
+FILE: AlNasr_Website_Build_Plan.docx
+================================================================================
+AL NASR ENGLISH ACADEMY
+Website Build Plan & Content Brief
+English Language Training  •  Digital Marketing  •  Career Development
+Prepared for: handoff to Claude for GSAP-animated website build
+Chakdara, Malakand, Khyber Pakhtunkhwa, Pakistan
+Document date: July 13, 2026
+How to Use This Document
+This is a planning and content-brief document, not a finished design spec. It collects everything findable about Al Nasr English Academy's real public presence (its own words, contact details, course mentions, social links, and named people), flags what could NOT be reliably collected by automation, and lays out a proposed structure, content plan, and animation/tech direction for a new marketing website.
+Paste the ready-made brief in Section 10 into a new conversation with Claude (or Claude Code) to start the build. Before that, walk through Section 5 ("Content You Still Need to Collect Yourself") because a few things — logo file, real photos/videos, and written permission for testimonials — cannot be scraped and have to come from the academy directly.
+Important honesty note: Facebook, Instagram, and TikTok block automated scraping (robots.txt / anti-bot rules), and Claude does not have a login to the academy's accounts. Nothing below was scraped in bulk — it was assembled from public search-engine snippets and the URLs those snippets came from. Treat the quoted lines as approximate, verify them by opening the links yourself, and download the actual photos/videos manually (or with the account owner's login) rather than relying on scrapers, which is also against Facebook/Instagram/TikTok's terms of service.
+1. Project Overview
+1.1 What you're building
+A modern, animated marketing website for Al Nasr English Academy, a real, currently-operating English-language coaching center in Chakdara, Malakand, KPK, Pakistan, founded and run by Nasrullah. The site should feel premium and smooth (GSAP-driven scroll and motion), while being built on the academy's authentic, real-world content — not stock photos or invented claims.
+1.2 Three service pillars
+English Language Programs — the core, existing offering: general spoken English, IELTS, PTE, separate batches for female students, and short-course formats such as the academy's 2-week Interview & Presentation Course.
+Digital Marketing — not currently advertised by the academy publicly (see Section 4.3); this is a new program line you're adding, so it needs its own curriculum, instructor, and proof-of-concept content before launch.
+Career Build-Up — partially present already in spirit (the academy runs interview and presentation-skills classes); expand this into a clearly branded track covering CV writing, interview prep, LinkedIn/professional profile building, and workplace communication.
+1.3 Goals for the site
+Establish credibility for a small-town academy competing with national platforms — real faces, real classrooms, real testimonials.
+Convert visitors into enrollments/inquiries via WhatsApp and phone, which is how the academy already takes admissions.
+Present three course pillars clearly without diluting the English-language core identity.
+Feel fast, smooth, and modern — but never gimmicky. Motion should support reading, not distract from it.
+2. What We Found: Brand & Social Research Summary
+2.1 Identity
+Name: Al-Nasr English (Language) Academy — also styled "Al Nasr English Academy" and "Al-Nasr English Language Academy." Keep one consistent spelling on the new site (recommend: Al-Nasr English Academy) and mention the variants once in the footer/SEO metadata so search picks up both.
+Founder / face of the brand: Nasrullah. Facebook posts are written in his voice ("This is me Nasrullah...").
+Location: Chakdara, Tehsil/District Malakand, Khyber Pakhtunkhwa. One post describes it as a "school and college" near Madina Hospital, Chakdara.
+Contact numbers found in multiple posts: 0346-4565223 and 0313-9671715 (one caption shows a slight variant, 033-9571715 — confirm the correct digits directly with the academy before publishing).
+Positioning language used by the academy itself: focus on "practicing English," IELTS & PTE classes, and separate classes for female students — this is a genuine differentiator in a smaller town and should be a headline trust signal on the site.
+2.2 Confirmed course/activity mentions
+General spoken-English practice classes (the founding purpose of the page).
+IELTS classes.
+PTE classes.
+Separate/female-only class batches.
+Online classes (in addition to in-person).
+A named short course: "2-Week Interview & Presentation Course" (also offered online) — directly reusable as the seed of the Career Build-Up pillar.
+Student presentation practice sessions are filmed and shared (e.g., a post praising a student, "Mr. Yasar," for his first presentation) — this is exactly the kind of authentic clip that should populate a testimonials/classroom-life section.
+2.3 People named publicly in academy content
+These names appear in captions/tags on the academy's own posts and videos. Treat them as students, staff, or community members associated with the page — verify each person's role and get explicit consent before naming or featuring them on the public website:
+Nasrullah — founder/instructor (confirmed, speaks in first person on the page)
+Yasar — student, mentioned as giving "his very first presentation"
+Malak Miraj Khalid — tagged in academy posts
+Yasir Hamed — tagged in academy posts
+Atiq Jan — tagged in academy posts
+Nasir — tagged in academy posts
+Do not assume job titles for these names. Confirm with the academy who is a teacher, a student, or a well-wisher before writing bios or a "team" section.
+2.4 Third-party recognition
+A related education page, "The University of Spoken English and Computer Sciences," publicly congratulated Nasrullah and Al-Nasr English Language Academy, Chakdara — worth asking the academy about, since a genuine partner shout-out is good social proof if permission is given to reference it.
+3. Verified Source Links Collected
+Every URL below surfaced in public search results tied to the academy or its founder. Open each one yourself before reuse — confirm it is still active, still belongs to the academy, and get permission before pulling photos, video, or quotes into the new site.
+3.1 Primary / official channels
+3.2 Specific posts / videos worth reviewing for real content
+These are the links a search engine could surface. The Facebook page itself refuses automated browsing (robots.txt), so this list is not a full export of every post — it's a discovery list. Log into the accounts directly (or ask Nasrullah to export/share the media) to pull the complete photo and video library, full review text, and follower/engagement numbers for the site.
+4. Content Gaps — What Automated Research Could NOT Get
+Be upfront about these with whoever is building the site, so nobody assumes the research is complete:
+4.1 Star ratings / written reviews
+No public star-rating page (e.g., a Google Business Profile review page) turned up in search. If the academy has a Google Business listing, log into it directly to export reviews and rating. Otherwise, plan to collect 5–10 short written or video testimonials directly from current/past students — this is both more authentic and safer than scraping.
+4.2 Team bios & photos
+Beyond first names/tags on posts, no job titles, credentials, or professional photos were found. Ask the academy for: each teacher's name, subject, qualification (e.g., IELTS band score, certification), and a photo they consent to publishing.
+4.3 Digital Marketing course
+Nothing in the academy's public content currently mentions digital marketing as a subject taught. If this is a genuinely new program you're launching under the Al-Nasr brand, the website should present it clearly as a new addition (instructor bio, syllabus, sample outcomes) rather than implying an established track record that doesn't exist yet.
+4.4 Logo & brand colors
+No dedicated logo file was found in search results — only the Facebook profile picture, which needs to be viewed and saved directly from the page (or requested from Nasrullah in original resolution) rather than scraped. Do the same for a brand color palette; none is documented publicly, so pick one during design that matches the tone of the academy's existing photos/videos.
+4.5 Precise map location
+Descriptions place the academy "near Madina Hospital, Chakdara," but no verified map pin/coordinates were found. Confirm exact coordinates with the academy (or their Google Business listing) before embedding a map on the Contact page.
+5. Content You Still Need to Collect Yourself
+Hand this checklist to Nasrullah / the academy before development starts:
+Logo file (original resolution, transparent background if available)
+10–15 real photos: classroom, signage/storefront, students in class, presentation sessions
+3–6 short video clips suitable for a homepage hero/background (from the existing TikTok/YouTube library or newly filmed)
+5–10 written or on-camera testimonials, with each student's consent to publish name/photo/video
+Instructor list: full names, subjects taught, qualifications, one photo each
+Exact current fee structure per course (English, IELTS, PTE, Interview & Presentation, and the new Digital Marketing / Career Build-Up tracks)
+Class schedule / timing options (in-person vs online, male/female batches)
+Confirmed phone numbers and WhatsApp link (the two numbers found differ slightly across posts — get the correct ones in writing)
+Exact address or Google Maps pin
+Any certificates, IELTS/PTE partner affiliations, or awards the academy can show proof of
+Digital Marketing curriculum outline and instructor credentials, since this is a new offering
+Career Build-Up curriculum outline (CV writing, mock interviews, LinkedIn building, workplace English) building on the existing Interview & Presentation Course
+6. Proposed Website Structure (Sitemap)
+Home
+About — the academy's story, Nasrullah's founder story, mission, Chakdara roots
+Programs (hub page)
+→ English Language Program (Spoken English, IELTS, PTE, female-only batches)
+→ Digital Marketing Program
+→ Career Build-Up Program (CV, interview, presentation, LinkedIn/professional branding)
+Our Team — instructors, founder
+Success Stories / Testimonials — student clips, presentation highlights, alumni outcomes
+Gallery — classroom life, events, presentation days (photo + video)
+Admissions — how to enroll, batch timing, fees on request, online vs on-campus
+Contact — phone, WhatsApp, map, social links, inquiry form
+7. Page-by-Page Content Plan
+7.1 Home
+Hero: full-bleed video/photo background from real classroom footage, headline built around the academy's own words ("Practice English. Build Your Career."), primary CTA "Enroll Now" (WhatsApp link) + secondary "Explore Programs"
+Trust strip: years active on social media, three pillars (English / Digital Marketing / Career Build-Up), female-only batches available, in-person + online
+Three-pillar program preview cards, each linking to its program page
+"From Our Classroom" — a horizontally scrolling strip of real short clips/photos (presentation day, student practice)
+Testimonials carousel (once collected/consented)
+Founder note from Nasrullah, short and personal, matching his real Facebook voice
+Final CTA banner + social proof icons linking out to the real Facebook/Instagram/TikTok/YouTube accounts
+7.2 Programs → English Language Program
+Sub-tracks: General Spoken English, IELTS Preparation, PTE Preparation, Female-only Batches, Online Classes
+What's included, typical duration, who it's for
+Real clip of a student presentation session as proof of teaching style
+7.3 Programs → Digital Marketing
+Framed honestly as a newly launched track under the Al-Nasr umbrella
+Curriculum outline placeholder (to be filled once finalized): social media marketing, SEO basics, content creation, running ads, freelancing platforms
+Instructor bio placeholder
+7.4 Programs → Career Build-Up
+Anchor it in the real, existing "2-Week Interview & Presentation Course"
+Expand to: CV/resume writing, mock interviews, LinkedIn and professional profile building, workplace communication in English
+Use the real presentation-day clips/photos here — this is the pillar with the most authentic existing material
+7.5 Our Team
+Founder profile: Nasrullah
+Instructor cards (once names/roles/photos are confirmed per Section 5)
+7.6 Success Stories / Testimonials
+Video/photo testimonials with consent
+Presentation-day highlight clips (e.g., the "Mr. Yasar" first-presentation moment) framed as a growth story, with his permission
+7.7 Gallery
+Organized by: Classroom, Presentation Days, Events, Online Sessions
+7.8 Admissions
+Batch timing table (male/female, online/in-person)
+Step-by-step enrollment process ending in a WhatsApp/phone CTA, matching how the academy already takes admissions
+7.9 Contact
+Phone numbers, WhatsApp group/chat link, confirmed address, embedded map, and links to every verified social account from Section 3
+8. Design & Animation Direction (GSAP)
+8.1 Principles
+Motion should feel physical and calm, not flashy — this is a trust-building education brand, not a gaming or entertainment site.
+Every animation should have a purpose: reveal content, guide the eye, or reward scrolling — never motion for its own sake.
+Respect prefers-reduced-motion; provide a static fallback for accessibility.
+8.2 Specific effects to implement
+Smooth scrolling: Lenis (or GSAP ScrollSmoother) for buttery inertia scrolling across the whole site
+Hero section: subtle parallax on the background video/photo, staggered fade+slide-up entrance for headline, subheadline, and CTA buttons using GSAP timelines
+Scroll-triggered reveals: ScrollTrigger fading/sliding in each section (program cards, testimonials, gallery rows) as the user scrolls, staggered per card
+Three-pillar cards: gentle scale/tilt on hover (desktop) and a scroll-linked stagger on entrance
+Horizontal scroll strip for the "From Our Classroom" media gallery, pinned briefly with ScrollTrigger so it scrolls horizontally while the page scrolls vertically
+Number/stat counters (e.g., years running, students trained) animating up when scrolled into view
+Testimonial carousel: GSAP-powered slide/fade transitions, autoplay with pause-on-hover
+Sticky/animated navbar: shrinks and adds a background blur on scroll, active-section indicator tied to ScrollTrigger
+Page transitions: soft cross-fade between routes if built as a single-page app
+Micro-interactions: button hover states, form field focus animations, WhatsApp CTA with a subtle pulse to draw attention without being distracting
+8.3 Visual tone
+Warm, professional palette — suggest deep navy/teal + a warm gold/amber accent (reflecting trust + achievement), refined once the real logo colors are available
+Typography: a clean geometric sans for body text, a slightly more expressive display font for headlines
+Real photography over illustration wherever possible; use illustration only for the Digital Marketing pillar until real materials exist
+9. Recommended Tech Stack
+Frontend: React (Vite) or plain HTML/CSS/JS — either works well with GSAP; React is preferable if the site will grow (blog, student portal, CMS-driven content later)
+Animation: GSAP core + ScrollTrigger + ScrollSmoother (or Lenis) plugins
+Styling: Tailwind CSS for fast, consistent styling alongside GSAP-driven motion
+Forms/CTA: direct WhatsApp deep links (wa.me) for admissions inquiries — matches how the academy already operates — plus a simple contact form emailing the academy
+Media hosting: compress and self-host hero video/images; embed YouTube for longer lecture/vlog content rather than self-hosting large files
+Deployment: any static host (Vercel/Netlify) since this is a marketing site, not an application with a backend
+10. Ready-to-Paste Prompt for Claude
+Copy the block below into a new conversation (ideally with Claude Code, since this is a real animated multi-page build) once you've filled the content gaps in Section 5:
+Build me a modern, GSAP-animated multi-page marketing website for Al-Nasr English Academy, a real English-language academy in Chakdara, Malakand, KPK, Pakistan, founded by Nasrullah. The site has three program pillars: English Language (Spoken English, IELTS, PTE, female-only batches, online classes), Digital Marketing (new program), and Career Build-Up (CV writing, interview prep, presentation skills, built on their existing 2-Week Interview & Presentation Course). Use the sitemap, page-by-page content plan, and GSAP animation direction from the attached brief. Use smooth inertia scrolling (Lenis or ScrollSmoother), ScrollTrigger-based reveals, a horizontally scrolling media strip for classroom clips, animated stat counters, and a sticky shrinking navbar. Keep the tone warm and trustworthy, not flashy. Use the real photos/videos/testimonials I provide in the /assets folder — do not invent stock content or fabricate reviews, team bios, or statistics. Where I haven't supplied real content yet, use clearly-labeled placeholder content I can swap in later.
+Attach this document (or paste its relevant sections) alongside the prompt so Claude has the sitemap, content plan, and real source links in context.
+11. A Note on Using Social Media Content
+Facebook, Instagram, and TikTok's terms of service prohibit bulk automated scraping, which is why this document was built from search-engine snippets and manual link-following rather than a scraper. For the real build:
+Download photos/videos directly from the academy's own accounts (logged in as the account owner) rather than any third-party scraping tool.
+Get explicit consent from every student or teacher before publishing their name, face, or quote on the public website — the tags found in this research are not consent to publish.
+Don't present the Digital Marketing pillar as an established, proven track record until it has real students, outcomes, and testimonials — keep it honestly labeled as newly launching until then.
+
+--- TABLE 1 ---
+Platform | URL | Notes
+Facebook Page | facebook.com/p/Al-Nasr-English-Academy-61557063164922 | Main page. Bio, course mentions, contact numbers, community posts.
+Facebook (alt. profile URL) | facebook.com/people/Al-Nasr-English-Academy/61557063164922 | Same page, alternate URL format — same numeric ID.
+Facebook Page (shared link) | facebook.com/share/1BFYxPGeta | Shortlink to the page, posted in the YouTube channel description.
+TikTok | tiktok.com/@alnasr701 | Handle: @alnasr701, display name "AL NASR." Multiple admissions/course-promo clips.
+Instagram | instagram.com/alnasr6671 | Handle: @alnasr6671. Includes at least one reel titled "Story of Al-Nasr English academy."
+YouTube Channel | youtube.com/channel/UCXzo7Ew4Gtl6OTcOtcxpn7A | "Al-Nasr English Academy" — English lectures and vlogs, channel description repeats contact info and all social links.
+WhatsApp Group (admissions/community) | chat.whatsapp.com/L91G2feMRMh9ijaGWEsByO | Shared as the academy's community/admissions group — verify it is still open before publishing on the site.
+
+--- TABLE 2 ---
+Content | URL
+"Location of Al Nasr English Academy, Chakdara" — Facebook post | Open post
+"Welcome to Al Nasr English Academy, Chakdara" — Facebook video | Open video
+"Welcome to Al-Nasr English Academy" — Facebook post w/ founder intro | Open post
+"Admission are open, separate classes for..." — Facebook video (mobile URL) | Open video
+"New admissions are open" — Facebook video | Open video
+University of Spoken English — congratulatory post naming the academy | Open post
+TikTok — "Founder of Al-Nasr English language academy" clip | Open TikTok
+TikTok — "Welcome to Al-Nasr English language academy" clip | Open TikTok
+Instagram Reel — "Story of Al-Nasr English academy" | Open reel
+YouTube — "Welcome to Al-Nasr English Language academy, Chakdara #contact #courses" | Open video
+YouTube — "Welcome to Al-Nasr English language academy, Chakdara — Online classes available" | Open video
+YouTube — "Al-Nasr English Language Academy, located in Chakdara" | Open video
