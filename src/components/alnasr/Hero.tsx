@@ -162,21 +162,11 @@ export default function Hero() {
         aria-hidden
       />
 
-      {/* Top-left seal badge */}
-      <div className="absolute top-28 md:top-32 left-6 md:left-10 z-10 flex items-center gap-3">
-        <div ref={sealRef} className="text-gold w-12 h-12 md:w-14 md:h-14">
-          <StampSeal />
-        </div>
-        <div className="font-mono-num text-[10px] md:text-xs tracking-[0.3em] uppercase text-paper/70 leading-tight">
-          EST.
-          <br />
-          Chakdara, KPK
-        </div>
-      </div>
+   
 
       {/* Headline + CTA block */}
-      <div className="relative z-10 px-6 md:px-10 pb-24 md:pb-28 max-w-7xl mx-auto w-full">
-        <h1 className="font-display font-semibold text-paper leading-[0.95] text-[15vw] md:text-[9vw] lg:text-[8vw] tracking-tight">
+      <div className="relative z-10 px-6 md:px-10 pb-20 md:pb-24 max-w-7xl mx-auto w-full">
+        <h1 className="font-display font-semibold text-paper leading-[0.95] text-[13vw] md:text-[8vw] lg:text-[7vw] tracking-tight">
           <span ref={headline1} className="block">
             Practice English.
           </span>
@@ -253,7 +243,7 @@ export default function Hero() {
         ref={scrollHint}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-paper/60"
       >
-        <span className="font-mono-num text-[10px] tracking-[0.3em] uppercase">
+        <span className="font-mono-num text-[8px] tracking-[0.3em] uppercase">
           Scroll
         </span>
         <svg

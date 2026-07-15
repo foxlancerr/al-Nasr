@@ -20,6 +20,9 @@ import CourseFees from "@/components/alnasr/CourseFees";
 import Admissions from "@/components/alnasr/Admissions";
 import Footer from "@/components/alnasr/Footer";
 
+
+
+
 export default function Home() {
   return (
     <SmoothScroll>
