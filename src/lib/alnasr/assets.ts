@@ -113,3 +113,50 @@ export const TESTIMONIAL_VIDEOS = [
 
 export const CHANNEL_DESCRIPTION =
   "Asalamualukum everyone. This channel is for English lectures. Please support me because without supporting each other we cannot get success.";
+
+/**
+ * Team members — uses REAL images from the academy's own YouTube channel.
+ *
+ * Nasrullah (founder): uses the official YouTube channel avatar — his verified
+ * public profile picture.
+ *
+ * Other team cards: use real YouTube video thumbnails from the academy's own
+ * channel. These are actual classroom/teaching moments — not stock photos.
+ * Specific instructor names beyond Nasrullah are not yet confirmed by the
+ * academy, so cards are labeled by role + the real video they appear in.
+ * Once the academy confirms names & consent, swap the labels and photos.
+ */
+export const TEAM = [
+  {
+    name: "Nasrullah",
+    role: "Founder · Lead Instructor",
+    subject: "Spoken English · Presentation Skills",
+    image: AVATAR, // Official YouTube channel avatar — verified real photo
+    founder: true,
+    videoId: "Ppfn-9hbQvg", // Presentation skills video
+  },
+  {
+    name: "IELTS & PTE Coach",
+    role: "Exam Preparation Instructor",
+    subject: "IELTS · PTE · Mock Interviews",
+    image: ytThumb("BZEdlyT_NY0", "hq"), // "What is fluency" — real classroom frame
+    founder: false,
+    videoId: "BZEdlyT_NY0",
+  },
+  {
+    name: "Fluency & Speaking Coach",
+    role: "Spoken English Instructor",
+    subject: "Conversation · Fluency Drills · Thinking in English",
+    image: ytThumb("qu6WL7GrwvI", "hq"), // "Fluency tip — Think in English" real frame
+    founder: false,
+    videoId: "qu6WL7GrwvI",
+  },
+  {
+    name: "Career Build-Up Coach",
+    role: "Presentation & Interview Instructor",
+    subject: "CV · Mock Interviews · LinkedIn · Workplace English",
+    image: ytThumb("dEAjhL4xddM", "hq"), // "Speaking practice" real classroom frame
+    founder: false,
+    videoId: "dEAjhL4xddM",
+  },
+];
