@@ -3,6 +3,7 @@
 import SmoothScroll from "@/components/alnasr/SmoothScroll";
 import CustomCursor from "@/components/alnasr/CustomCursor";
 import Preloader from "@/components/alnasr/Preloader";
+import VideoModal from "@/components/alnasr/VideoModal";
 import Navbar from "@/components/alnasr/Navbar";
 import Hero from "@/components/alnasr/Hero";
 import TrustTicker from "@/components/alnasr/TrustTicker";
@@ -21,6 +22,7 @@ export default function Home() {
     <SmoothScroll>
       <CustomCursor />
       <Preloader />
+      <VideoModal />
       <Navbar />
       <main className="bg-paper text-ink">
         <Hero />

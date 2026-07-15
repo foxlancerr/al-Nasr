@@ -5,12 +5,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MagneticButton from "./MagneticButton";
 import StampSeal from "./StampSeal";
+import { VIDEOS, ytThumb, CHANNEL, ytWatch } from "@/lib/alnasr/assets";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const WHATSAPP_URL = "https://chat.whatsapp.com/L91G2feMRMh9ijaGWEsByO";
 
 export default function Hero() {
   const root = useRef<HTMLDivElement>(null);
@@ -145,22 +144,21 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex flex-col justify-end overflow-hidden bg-ink"
     >
-      {/* Background photo with gradient overlay */}
+      {/* Background = real YouTube thumbnail from academy's channel */}
       <div
         ref={bgRef}
         className="absolute inset-0 will-change-transform"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2400&auto=format&fit=crop')",
+          backgroundImage: `url('${ytThumb(VIDEOS.hero, "max")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          opacity: 0.35,
+          opacity: 0.4,
         }}
         aria-hidden
       />
-      {/* Gradient overlay — bottom-to-top dark */}
+      {/* Gradient overlay — bottom-to-top dark for text legibility */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/30"
+        className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/40"
         aria-hidden
       />
 
@@ -204,7 +202,7 @@ export default function Hero() {
           className="mt-8 md:mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4"
         >
           <MagneticButton
-            href={WHATSAPP_URL}
+            href={CHANNEL.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             pull={12}
@@ -233,6 +231,21 @@ export default function Hero() {
             Explore Programs
           </MagneticButton>
         </div>
+
+        {/* Watch real video button — links to actual YouTube video */}
+        <a
+          href={ytWatch(VIDEOS.hero)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex items-center gap-3 text-paper/70 hover:text-gold transition-colors text-sm group"
+        >
+          <span className="w-9 h-9 rounded-full border border-paper/40 flex items-center justify-center group-hover:border-gold transition-colors">
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="currentColor" aria-hidden>
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          Watch the academy on YouTube
+        </a>
       </div>
 
       {/* Scroll hint */}

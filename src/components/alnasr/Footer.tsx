@@ -5,17 +5,18 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import StampSeal from "./StampSeal";
 import MagneticButton from "./MagneticButton";
+import { CHANNEL } from "@/lib/alnasr/assets";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const WHATSAPP_URL = "https://chat.whatsapp.com/L91G2feMRMh9ijaGWEsByO";
+const WHATSAPP_URL = CHANNEL.whatsapp;
 
 const SOCIALS = [
   {
     label: "Facebook",
-    href: "https://facebook.com/p/Al-Nasr-English-Academy-61557063164922",
+    href: CHANNEL.facebook,
     color: "#1877F2",
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden>
@@ -25,7 +26,7 @@ const SOCIALS = [
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/alnasr6671",
+    href: CHANNEL.instagram,
     color: "#E4405F",
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden>
@@ -35,7 +36,7 @@ const SOCIALS = [
   },
   {
     label: "TikTok",
-    href: "https://tiktok.com/@alnasr701",
+    href: CHANNEL.tiktok,
     color: "#000000",
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden>
@@ -45,7 +46,7 @@ const SOCIALS = [
   },
   {
     label: "YouTube",
-    href: "https://youtube.com/channel/UCXzo7Ew4Gtl6OTcOtcxpn7A",
+    href: CHANNEL.youtube,
     color: "#FF0000",
     icon: (
       <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden>

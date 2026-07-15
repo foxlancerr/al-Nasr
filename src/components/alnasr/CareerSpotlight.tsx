@@ -3,18 +3,18 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { VIDEOS, ytThumb, CHANNEL, ytWatch } from "@/lib/alnasr/assets";
+import { openVideoModal } from "./VideoModal";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const WHATSAPP_URL = "https://chat.whatsapp.com/L91G2feMRMh9ijaGWEsByO";
-
 export default function CareerSpotlight() {
   const root = useRef<HTMLDivElement>(null);
   const bandRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const videoWrap = useRef<HTMLDivElement>(null);
+  const videoWrap = useRef<HTMLButtonElement>(null);
   const videoInner = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -106,7 +106,7 @@ export default function CareerSpotlight() {
           </ul>
 
           <a
-            href={WHATSAPP_URL}
+            href={CHANNEL.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-flex items-center gap-2 bg-gold text-ink font-semibold text-base px-7 py-3.5 rounded-full hover:bg-gold/90 transition-colors"
@@ -127,26 +127,29 @@ export default function CareerSpotlight() {
           </a>
         </div>
 
-        {/* Right — presentation-day "video" frame */}
-        <div
+        {/* Right — real video frame, click to play */}
+        <button
           ref={videoWrap}
-          className="relative aspect-[4/3] rounded-lg overflow-hidden bg-ink/30"
+          onClick={() =>
+            openVideoModal(VIDEOS.career, "Presentation Skills — Career Build-Up")
+          }
+          className="relative aspect-[4/3] rounded-lg overflow-hidden bg-ink/30 group cursor-pointer text-left w-full"
+          aria-label="Play presentation skills video"
         >
           <div
             ref={videoInner}
             className="absolute inset-0"
             style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?q=80&w=1600&auto=format&fit=crop')",
+              backgroundImage: `url('${ytThumb(VIDEOS.career, "max")}')`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
             aria-hidden
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
           <div className="absolute bottom-5 left-5 right-5 text-paper">
             <div className="font-mono-num text-[10px] tracking-[0.3em] uppercase text-gold mb-2">
-              Presentation Day
+              Presentation Day · Tap to Play
             </div>
             <div className="font-display text-lg md:text-xl">
               Every student speaks. Every session.
@@ -154,7 +157,7 @@ export default function CareerSpotlight() {
           </div>
           {/* Play indicator */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-paper/80 flex items-center justify-center backdrop-blur-sm bg-ink/20">
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-paper/80 flex items-center justify-center backdrop-blur-sm bg-ink/20 transition-transform duration-500 group-hover:scale-110">
               <svg
                 viewBox="0 0 24 24"
                 className="w-6 h-6 md:w-7 md:h-7 text-paper"
@@ -165,7 +168,7 @@ export default function CareerSpotlight() {
               </svg>
             </div>
           </div>
-        </div>
+        </button>
       </div>
     </section>
   );
