@@ -12,8 +12,11 @@ import Programs from "@/components/alnasr/Programs";
 import CareerSpotlight from "@/components/alnasr/CareerSpotlight";
 import ClassroomGallery from "@/components/alnasr/ClassroomGallery";
 import Stats from "@/components/alnasr/Stats";
+import Achievements from "@/components/alnasr/Achievements";
 import Testimonials from "@/components/alnasr/Testimonials";
 import Team from "@/components/alnasr/Team";
+import ClassSchedule from "@/components/alnasr/ClassSchedule";
+import CourseFees from "@/components/alnasr/CourseFees";
 import Admissions from "@/components/alnasr/Admissions";
 import Footer from "@/components/alnasr/Footer";
 
@@ -32,8 +35,11 @@ export default function Home() {
         <CareerSpotlight />
         <ClassroomGallery />
         <Stats />
+        <Achievements />
         <Testimonials />
         <Team />
+        <ClassSchedule />
+        <CourseFees />
         <Admissions />
       </main>
       <Footer />

@@ -15,8 +15,9 @@ const NAV_LINKS = [
   { label: "About", id: "about" },
   { label: "Programs", id: "programs" },
   { label: "Classroom", id: "classroom" },
-  { label: "Stories", id: "stories" },
-  { label: "Team", id: "team" },
+  { label: "Achievements", id: "achievements" },
+  { label: "Schedule", id: "schedule" },
+  { label: "Fees", id: "fees" },
   { label: "Admissions", id: "admissions" },
 ];
 
